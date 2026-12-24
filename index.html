@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator | fx-991ES PLUS style</title>
+  <link rel="stylesheet" href="style.css?v=3"></head>
+<body>
+  <main class="app-layout">
+    <section class="calculator" aria-label="Casio fx-991ES PLUS inspired scientific calculator">
+      <header class="top-brand">
+        <div class="casio-logo">CASIO</div>
+        <div class="edition">fx-991ES PLUS<br><span>NATURAL-V.P.A.M.</span></div>
+        <div class="edition-mark">2nd edition</div>
+      </header>
+
+      <section class="lcd-bezel">
+        <div class="lcd">
+          <div class="lcd-status">
+            <span id="shiftIndicator"></span><span id="alphaIndicator"></span>
+            <span id="modeIndicator">Math</span><span id="angleIndicator">DEG</span>
+            <span id="memoryIndicator"></span>
+          </div>
+          <div id="expression" class="lcd-expression">0</div>
+          <div id="result" class="lcd-result" aria-live="polite">0</div>
+        </div>
+      </section>
+
+      <div class="navigation">
+        <div class="nav-labels"><span class="shift-label">SHIFT</span><span class="alpha-label">ALPHA</span><span class="mode-label">MODE / SETUP</span><span class="on-label">ON</span></div>
+        <button class="nav-key shift" data-action="toggle-shift" aria-label="Shift">●</button>
+        <button class="nav-key alpha" data-action="toggle-alpha" aria-label="Alpha">●</button>
+        <div class="nav-pad" aria-label="Directional navigation">
+          <button class="nav-arrow up" data-action="cursor-up">▲</button>
+          <button class="nav-arrow left" data-action="cursor-left">◀</button>
+          <button class="nav-arrow center" data-action="cursor-center">●</button>
+          <button class="nav-arrow right" data-action="cursor-right">▶</button>
+          <button class="nav-arrow down" data-action="cursor-down">▼</button>
+        </div>
+        <button class="nav-key mode" data-action="mode">MODE</button>
+        <button class="nav-key on" data-action="on">ON</button>
+      </div>
+
+      <div class="function-grid">
+        <button class="key fraction-key" data-action="fraction" data-shift="decimal" aria-label="Fraction numerator over denominator"><small>d/c</small><b><span class="fraction-mark"><i>a</i><i>b</i></span><span>a b/c</span></b></button>
+        <button class="key" data-action="reciprocal" data-shift="factorial"><small>x!</small><b>x⁻¹</b></button>
+        <button class="key" data-action="sqrt" data-shift="cuberoot"><small>³√</small><b>√</b></button>
+        <button class="key" data-action="square" data-shift="cube"><small>x³</small><b>x²</b></button>
+        <button class="key" data-action="power" data-shift="root"><small>ⁿ√</small><b>x□</b></button>
+
+        <button class="key" data-action="log" data-shift="tenpower"><small>10ˣ</small><b>log</b></button>
+        <button class="key" data-action="ln" data-shift="exp"><small>eˣ</small><b>ln</b></button>
+        <button class="key" data-action="negate" data-shift="abs"><small>|x|</small><b>(−)</b></button>
+        <button class="key" data-action="degree" data-shift="dms"><small>DMS</small><b>° ′ ″</b></button>
+        <button class="key" data-action="hyp" data-shift="inverse"><small>⁻¹</small><b>hyp</b></button>
+
+        <button class="key" data-action="sin" data-shift="asin"><small>sin⁻¹</small><b>sin</b></button>
+        <button class="key" data-action="cos" data-shift="acos"><small>cos⁻¹</small><b>cos</b></button>
+        <button class="key" data-action="tan" data-shift="atan"><small>tan⁻¹</small><b>tan</b></button>
+        <button class="key" data-action="pi" data-shift="e"><small>e</small><b>π</b></button>
+        <button class="key" data-action="Ans" data-shift="history"><small>HISTORY</small><b>Ans</b></button>
+
+        <button class="key" data-action="memory-recall"><small>STO</small><b>RCL</b></button>
+        <button class="key" data-action="sci" data-shift="engineering"><small>ENG</small><b>ENG</b></button>
+        <button class="key" data-action="left-paren" data-shift="comma"><small>,</small><b>(</b></button>
+        <button class="key" data-action="right-paren" data-shift="semicolon"><small>;</small><b>)</b></button>
+        <button class="key" data-action="memory-plus"><small>M−</small><b>M+</b></button>
+
+        <button class="key" data-action="7" data-alpha="A">7</button>
+        <button class="key" data-action="8" data-alpha="B">8</button>
+        <button class="key" data-action="9" data-alpha="C">9</button>
+        <button class="key green" data-action="backspace"><small>INS</small><b>DEL</b></button>
+        <button class="key green" data-action="clear" data-shift="off" aria-label="AC; SHIFT plus AC turns calculator off"><small>OFF</small><b>AC</b></button>
+
+        <button class="key" data-action="4" data-alpha="D">4</button>
+        <button class="key" data-action="5" data-alpha="E">5</button>
+        <button class="key" data-action="6" data-alpha="F">6</button>
+        <button class="key operator" data-action="*">×</button>
+        <button class="key operator" data-action="/">÷</button>
+
+        <button class="key" data-action="1" data-alpha="X">1</button>
+        <button class="key" data-action="2" data-alpha="Y">2</button>
+        <button class="key" data-action="3" data-alpha="M">3</button>
+        <button class="key operator" data-action="+">+</button>
+        <button class="key operator" data-action="-">−</button>
+
+        <button class="key" data-action="0"><small>Ran#</small><b>0</b></button>
+        <button class="key" data-action="."><small>:</small><b>.</b></button>
+        <button class="key" data-action="exp10"><small>π</small><b>×10ˣ</b></button>
+        <button class="key" data-action="Ans"><small>DRG▶</small><b>Ans</b></button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+
+      <footer class="bottom-mark"><span>CASIO style · Natural textbook display</span><span>Solar powered look</span></footer>
+    </section>
+
+    <aside class="history-panel">
+      <div class="history-head">
+        <div><p class="eyebrow">CALCULATOR MEMORY</p><h1>History</h1><p class="subhead">Previous calculations</p></div>
+        <button id="clearHistory" class="clear-history">Clear</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty-history"><span class="history-symbol">↺</span><strong>No calculations yet</strong><span>Your calculations will appear here.</span></div>
+      </div>
+      <p class="history-note">Select a previous calculation to reuse its result.</p>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="calculator.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+*{box-sizing:border-box}
+:root{--body:#f1f2f3;--case1:#282a2c;--case2:#08090a;--case3:#414448;--keytop:#55595d;--keybottom:#292c2f;--keyface:#3b3e41;--lcd:#d8e8e8;--lcdink:#172b2a;--gold:#d5bd48;--red:#c86a83;--green:#a5d94d}
+body{margin:0;min-height:100vh;padding:28px 18px;background:radial-gradient(ellipse at 50% 0,#fff 0,#eceeef 60%,#dfe2e4 100%);font-family:Arial,Helvetica,sans-serif;color:#222}
+.app-layout{max-width:960px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,360px) minmax(230px,1fr);gap:42px;align-items:start}
+.calculator{width:100%;max-width:360px;margin:auto;padding:22px 18px 17px;border-radius:35px;background:linear-gradient(110deg,#050606 0%,#26282a 9%,#111315 28%,#08090a 72%,#303235 100%);border:2px solid #5b5d60;box-shadow:inset 0 0 0 2px #111, inset 3px 3px 8px #ffffff30,0 22px 45px #0004;position:relative}
+.calculator:before{content:"";position:absolute;inset:5px;border-radius:29px;border:1px solid #77797a55;pointer-events:none}
+.top-brand{height:55px;position:relative;color:#e9ebed;display:flex;justify-content:space-between;align-items:flex-start;padding:0 8px 0 7px}
+.casio-logo{font-weight:900;font-size:21px;letter-spacing:1.8px;text-shadow:0 1px 1px #000}
+.edition{text-align:right;font-size:12px;line-height:1.35;color:#e1e3e5;font-weight:700;letter-spacing:.5px}
+.edition span{font-size:8px;font-style:italic;color:#c8cacc;letter-spacing:.6px}
+.edition-mark{position:absolute;right:8px;bottom:-5px;font-size:8px;color:#c6c8ca}
+.lcd-bezel{margin:4px 0 13px;padding:6px;border-radius:9px;background:linear-gradient(145deg,#6b7073,#242729 20%,#656b6e);border:1px solid #85898a;box-shadow:inset 0 2px 5px #0009,0 1px 0 #aaa}
+.lcd{height:91px;background:var(--lcd);border:2px solid #11191a;border-radius:4px;padding:6px 9px;color:var(--lcdink);box-shadow:inset 0 0 7px #71898b80;overflow:hidden}
+.lcd-status{height:13px;display:flex;gap:9px;align-items:center;font:9px "Courier New",monospace;color:#1a3331}
+.lcd-expression{height:31px;padding-top:4px;font:17px "Courier New",monospace;white-space:nowrap;overflow:hidden;text-align:left}
+.lcd-result{height:33px;text-align:right;font:25px "Courier New",monospace;font-weight:bold;white-space:nowrap;overflow:hidden}
+.navigation{height:73px;display:grid;grid-template-columns:38px 38px 1fr 38px 34px;gap:7px;align-items:end;margin:0 1px 9px;position:relative}
+.nav-labels{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:0 1px;color:#c8c1a0;font-size:7px;letter-spacing:.2px}
+.nav-key{height:26px;width:26px;border-radius:50%;border:1px solid #555;background:radial-gradient(circle at 35% 28%,#777,#25282a 65%,#111);color:#d6d7d8;font-size:8px;box-shadow:0 2px 3px #000b;justify-self:center;margin-bottom:7px}
+.nav-key.shift{color:var(--gold)}.nav-key.alpha{color:var(--red)}.nav-key.mode,.nav-key.on{border-radius:8px;width:34px;height:23px;font-size:7px}
+.nav-pad{height:65px;width:82px;position:relative;justify-self:center;align-self:end}
+.nav-arrow{position:absolute;width:25px;height:24px;border:1px solid #555;border-radius:7px;background:linear-gradient(145deg,#73777a,#222527);color:#c7c9ca;font-size:10px;box-shadow:0 2px 3px #0009}
+.nav-arrow.up{top:0;left:29px}.nav-arrow.down{bottom:0;left:29px}.nav-arrow.left{top:21px;left:0}.nav-arrow.right{top:21px;right:0}.nav-arrow.center{top:21px;left:29px;background:radial-gradient(circle,#999,#373a3c 70%)}
+.function-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 6px}
+.key{height:36px;min-width:0;position:relative;border:1px solid #111;border-radius:6px;background:linear-gradient(180deg,#55595c 0%,#414548 45%,#292c2f 100%);box-shadow:0 2px 0 #080909,0 3px 4px #0008;color:#e7e8e9;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:5px 2px 2px;font-size:15px;font-weight:600;text-shadow:0 1px 1px #000}
+.key:active,.nav-key:active,.nav-arrow:active{transform:translateY(2px);box-shadow:0 0 1px #000}
+.key small{position:absolute;top:1px;left:3px;right:3px;text-align:center;font-size:7px;line-height:1;color:#d4c35c;font-weight:700}
+.key b{font-size:12px;font-weight:700;margin-top:7px}
+.key:nth-child(-n+20){height:36px}
+.key:nth-child(-n+20) small{color:#d6c35c}
+.key:nth-child(3n+1) small{color:#d4bd58}
+.key.green{color:#c8f26a;background:linear-gradient(180deg,#444a42,#272b27);font-weight:800}
+.key.operator{font-size:17px;background:linear-gradient(180deg,#4e5357,#272b2e)}
+.key.equals{background:linear-gradient(180deg,#65696b,#34383b);font-size:19px;color:#f2f2f2}
+.bottom-mark{display:flex;justify-content:space-between;color:#92979a;font-size:7px;letter-spacing:.3px;margin:14px 3px 0}
+.history-panel{padding:15px 0}
+.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.eyebrow{font-size:9px;letter-spacing:1.7px;color:#818991;font-weight:800;margin:0 0 8px}
+h1{font-size:25px;letter-spacing:-.6px;margin:0 0 5px;color:#20272d}.subhead{font-size:12px;color:#818991;margin:0}
+.clear-history{border:1px solid #d4d9de;border-radius:7px;background:#fff;color:#48535d;padding:7px 10px;font-size:11px}
+.history-list{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.empty-history{height:180px;border:1px dashed #c8ced3;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#929ba3;font-size:11px}
+.empty-history strong{font-size:13px;color:#56616a}
+.history-symbol{font-size:24px;color:#65717b}
+.history-item{border:1px solid #d9dee2;background:#fff;border-radius:9px;padding:11px 13px;cursor:pointer;box-shadow:0 2px 7px #1c27300a}
+.history-expression{font:11px "Courier New",monospace;color:#899199;overflow-wrap:anywhere}
+.history-result{font:700 19px "Courier New",monospace;color:#26313a;margin-top:5px}
+.history-time{font-size:9px;color:#9ca4aa;margin-top:5px}
+.history-note{font-size:11px;color:#818991;line-height:1.5;margin-top:17px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#202528;color:white;padding:9px 14px;border-radius:7px;font-size:11px;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.app-layout{grid-template-columns:1fr;gap:12px}.calculator{max-width:360px}.history-panel{max-width:360px;width:100%;margin:auto}}
+@media(max-width:370px){body{padding:12px 6px}.calculator{padding:17px 12px 14px;border-radius:27px}.function-grid{gap:4px}.key{height:34px}.navigation{gap:4px}}
+
+/* Fine alignment for the Casio-style modifier row */
+.navigation{grid-template-columns:38px 38px minmax(82px,1fr) 38px 34px;align-items:end}
+.nav-labels{display:grid;grid-template-columns:38px 38px minmax(82px,1fr) 38px 34px;gap:7px;justify-content:initial;text-align:center;white-space:nowrap}
+.nav-labels .shift-label{grid-column:1}
+.nav-labels .alpha-label{grid-column:2}
+.nav-labels .mode-label{grid-column:4;font-size:6px}
+.nav-labels .on-label{grid-column:5}
+.nav-pad{grid-column:3}
+.nav-key.shift{grid-column:1}
+.nav-key.alpha{grid-column:2}
+.nav-key.mode{grid-column:4}
+.nav-key.on{grid-column:5}
+.fraction-key b{display:flex;align-items:center;gap:5px}
+.fraction-mark{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;line-height:9px;border-right:1px solid #c6c6c6;padding-right:4px;color:#f0eeee}
+.fraction-mark i{font-style:normal;min-width:8px;text-align:center}
+.fraction-mark i:first-child{border-bottom:1px solid #ddd}
+
+@media(max-width:700px){
+  body{padding:12px 6px}
+  .app-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}
+  .calculator{width:100%;max-width:360px;padding:17px 12px 14px}
+  .function-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .key{width:100%;min-width:0;height:36px}
+  .navigation{grid-template-columns:30px 30px minmax(70px,1fr) 30px 30px;gap:4px}
+  .nav-labels{grid-template-columns:30px 30px minmax(70px,1fr) 30px 30px;gap:4px}
+  .nav-pad{transform:scale(.88);transform-origin:bottom center}
+}
+@media(max-width:340px){
+  .calculator{padding:15px 9px 12px}
+  .function-grid{gap:4px}
+  .key{height:33px;font-size:13px}
+  .key b{font-size:10px}
+  .key small{font-size:6px}
+}
+
+html,body{width:100%;max-width:100%;overflow-x:hidden} .calculator{margin-left:auto;margin-right:auto}
+
+
+/* Reliable visible feedback for SHIFT and ALPHA */
+.lcd-status {
+  min-height: 16px;
+  height: 16px;
+  gap: 8px;
+  overflow: visible;
+}
+#shiftIndicator,
+#alphaIndicator {
+  display: inline-block;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#shiftIndicator:not(:empty) {
+  color: #172b2a;
+  background: #e2d27a;
+  border: 1px solid #9b8731;
+  border-radius: 2px;
+  padding: 0 3px;
+}
+#alphaIndicator:not(:empty) {
+  color: #8e2946;
+  font-weight: 700;
+}
+.nav-key.shift.active {
+  outline: 3px solid #e0c34e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #e0c34e55, 0 2px 3px #000b;
+  background: radial-gradient(circle at 35% 28%, #b69c36, #5a4b18 65%, #111);
+}
+.nav-key.alpha.active {
+  outline: 3px solid #d77c91;
+  outline-offset: 3px;
+}
